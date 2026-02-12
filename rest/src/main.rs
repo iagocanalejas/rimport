@@ -1,4 +1,4 @@
-use rimport::config::Config;
+use rimport::config::{Config, setup_logging};
 use rimport::routes::create_router;
 use sqlx::postgres::PgPoolOptions;
 use std::net::SocketAddr;
@@ -6,6 +6,7 @@ use std::net::SocketAddr;
 #[tokio::main]
 async fn main() {
     let config = Config::from_env();
+    setup_logging();
 
     let pool = PgPoolOptions::new()
         .max_connections(5)
@@ -14,10 +15,7 @@ async fn main() {
         .expect("Failed to connect to Postgres");
 
     let app = create_router(pool);
-
     let addr = SocketAddr::from(([127, 0, 0, 1], 3000));
-    println!("Server listening on {}", addr);
-
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
     axum::serve(listener, app).await.unwrap();
 }

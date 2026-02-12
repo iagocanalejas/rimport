@@ -10,3 +10,9 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres"] }
 dotenvy = "0.15"
+serde_with = "3.16.1"
+strum = { version = "0.27.2", features = ["derive"] }
+pyo3 = { version = "0.28", features = ["auto-initialize"] }
+tower-http = { version = "0.6.8", features = ["cors", "trace"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }

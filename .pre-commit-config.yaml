@@ -1,0 +1,44 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        exclude: "^.+h5$"
+      - id: check-yaml
+      - id: check-toml
+      - id: mixed-line-ending
+  - repo: local
+    hooks:
+      - id: cargo-check
+        name: Cargo Check
+        entry: bash -c 'cd rest && cargo check --all-targets --all-features'
+        language: system
+        files: ^rest/
+        pass_filenames: false
+      - id: cargo-format
+        name: Cargo Format
+        entry: bash -c 'cd rest && cargo fmt -- --check'
+        language: system
+        files: ^rest/
+        pass_filenames: false
+  - repo: local
+    hooks:
+      - id: vue-type-check
+        name: Vue Type Check
+        entry: bash -c 'cd web && pnpm run type-check'
+        language: system
+        files: ^web/.*\.(js|ts|vue)$
+        pass_filenames: false
+      - id: vue-lint
+        name: Vue Lint
+        entry: bash -c 'cd web && pnpm run lint'
+        language: system
+        files: ^web/.*\.(js|ts|vue)$
+        pass_filenames: false
+      - id: vue-format
+        name: Vue Prettier
+        entry: bash -c 'cd web && pnpm run format'
+        language: system
+        files: ^web/.*\.(js|ts|vue|css|scss|html)$
+        pass_filenames: false

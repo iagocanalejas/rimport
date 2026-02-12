@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col items-center justify-center min-h-screen w-full px-4 py-10">
+  <div class="flex flex-col items-center justify-center w-full px-4 py-10" :class="barHeightClass">
     <div
       class="relative flex items-center w-full max-w-2xl bg-gray-800 border border-gray-700 rounded-full shadow-2xl transition-all duration-300 focus-within:ring-4 focus-within:ring-blue-900/30 focus-within:border-blue-500"
     >
@@ -15,7 +15,7 @@
 
       <input
         type="text"
-        v-model="searchString"
+        v-model.trim="searchString"
         :placeholder="`Search by ID`"
         @keyup.enter="search"
         class="grow py-4 pl-4 pr-16 bg-transparent outline-none text-gray-100 placeholder:text-gray-500"
@@ -53,6 +53,8 @@ import type { Datasource } from '@/stores/races'
 import { ref, type Ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
+defineProps({ barHeightClass: { type: String, default: 'min-h-screen' } })
+
 const emits = defineEmits(['search'])
 
 const searchString: Ref<string> = ref('')
@@ -63,6 +65,7 @@ onBeforeRouteLeave(() => {
 })
 
 function search() {
+  if (!searchString.value.trim()) return
   emits('search', { source: datasource.value, race_id: searchString.value })
 }
 </script>
